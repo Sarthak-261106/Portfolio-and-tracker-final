@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sarthak's Portfolio & Tracker</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- Modern Technology Mesh Background -->
+    <div class="mesh-bg"></div>
+    <div class="floating-icons">
+        <i class="fab fa-react" style="top: 15%; left: 10%;"></i>
+        <i class="fab fa-node-js" style="top: 70%; left: 80%;"></i>
+        <i class="fab fa-js" style="top: 40%; left: 85%;"></i>
+        <i class="fab fa-python" style="top: 80%; left: 15%;"></i>
+        <i class="fab fa-docker" style="top: 20%; left: 70%;"></i>
+    </div>
+
+    <!-- Cyberpunk Scanlines Overlay -->
+    <div class="scanlines"></div>
+
+    <nav class="glass-nav">
+        <div class="logo" style="font-size: 1.8rem; font-weight: 800; color: var(--primary);">&lt;<span style="color: var(--text-light);">Sarthak</span> /&gt;</div>
+        <ul class="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#leetcode">LeetCode</a></li>
+            <li><a href="#files">Files</a></li>
+            <li><a href="#courses">Tracker</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li><a href="/dashboard.html" class="btn-primary" style="margin-left: 1rem;"><i class="fas fa-hammer"></i> Dashboard</a></li>
+            <li>
+                <button id="themeToggle" class="btn-secondary" style="border-radius: 50%; width: 40px; height: 40px; padding: 0; display: inline-flex; align-items: center; justify-content: center; margin-left: 1rem; border-color: rgba(255,255,255,0.2);">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </li>
+        </ul>
+    </nav>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="about" class="hero fade-in" style="position: relative; overflow: hidden;">
+            <div class="hero-content" style="z-index: 2;">
+                <div class="terminal-badge"
+                    style="display:inline-block; background:rgba(15,23,42,0.8); border:1px solid var(--primary); padding: 0.5rem 1rem; border-radius: 4px; font-family: monospace; color: var(--primary); margin-bottom: 1.5rem; border-left: 4px solid var(--primary);">
+                    > ~/sys/init --user "Sarthak Neema"
+                </div>
+                <!-- <p class="subtitle">Welcome to my universe</p> -->
+                <h1 style="font-size: 4.5rem; line-height: 1.1; margin-bottom: 1rem;">
+                    Hi, I'm <br><span class="gradient-text glitch" data-text="Sarthak Neema">Sarthak Neema</span>
+                </h1>
+                <h2 style="font-size: 1.5rem; font-weight: 300; color: var(--text-muted); margin-bottom: 1.5rem; font-family: monospace; display: flex; align-items: center;">
+                    <span style="color: var(--primary); margin-right: 0.5rem;">></span><span class="typing-text"></span><span class="typing-cursor"></span>
+                </h2>
+                <p class="description" style="font-size: 1.1rem; line-height: 1.6; max-width: 500px;">
+                    Second-year IT Engineering student at <strong>IET DAVV Indore</strong>. I architect scalable backend
+                    systems, design sleek user interfaces, and actively tackle algorithmic challenges. Passionate about
+                    transforming complex problems into elegant logic.
+                </p>
+                <div class="hero-cta" style="margin-top: 2rem;">
+                    <a href="#projects" class="btn-primary" style="box-shadow: 0 0 15px rgba(56, 189, 248, 0.4);"><i
+                            class="fas fa-rocket"></i> Launch Projects</a>
+                    <a href="#contact" class="btn-secondary" style="border-color: rgba(255,255,255,0.2);"><i
+                            class="fas fa-terminal"></i> Initialize Contact</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="glass-card profile-card">
+                    <div class="avatar">
+                        <i class="fas fa-user-astronaut fa-4x"></i>
+                    </div>
+                    <h3>Ready for Placement</h3>
+                    <p>Building the future</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Extended About Section (Terminal Style) -->
+        <section id="extended-about" class="fade-in" style="padding: 2rem 5%; min-height: auto; margin-bottom: 4rem;">
+            <div class="glass-card"
+                style="box-shadow: 0 0 25px rgba(59, 130, 246, 0.15); border: 1px solid rgba(59, 130, 246, 0.4); border-radius: 8px; position: relative;">
+                <div
+                    style="background: rgba(15, 23, 42, 0.9); padding: 0.75rem 1.5rem; border-bottom: 1px solid rgba(59, 130, 246, 0.3); border-top-left-radius: 8px; border-top-right-radius: 8px; display: flex; align-items: center; gap: 0.5rem;">
+                    <div style="width: 12px; height: 12px; border-radius: 50%; background: #ef4444;"></div>
+                    <div style="width: 12px; height: 12px; border-radius: 50%; background: #facc15;"></div>
+                    <div style="width: 12px; height: 12px; border-radius: 50%; background: #22c55e;"></div>
+                    <span
+                        style="margin-left: 1rem; color: var(--text-muted); font-family: monospace; font-size: 0.9rem;">bash
+                        - sarthak@system - ~</span>
+                </div>
+                <div
+                    style="padding: 2.5rem; font-family: monospace; font-size: 1.1rem; line-height: 1.8; color: #a5b4fc;">
+                    <p style="color: #6ee7b7; margin-bottom: 1rem;">$ cat about_sarthak.txt</p>
+                    <p style="margin-bottom: 1rem; color: var(--text-light);">
+                        Initializing system profile...<br><br>
+                        I am <span class="gradient-text glitch" data-text="Sarthak Neema">Sarthak Neema</span>, an IT
+                        Engineering sophomore at <strong style="color:var(--primary);">IET DAVV Indore</strong>. My
+                        journey is defined by an insatiable curiosity for how systems communicate and scale.
+                        I don't just write code; I architect logic. Whether I am building robust Node.js backend APIs,
+                        crafting glassmorphic React frontends, or optimizing MongoDB data pipelines, my goal is always
+                        maximum efficiency and impact.
+                    </p>
+                    <p style="margin-bottom: 1rem; color: var(--text-light);">
+                        <strong style="color: var(--secondary);">> CURRENT OBJECTIVES:</strong><br>
+                        - Mastering complex Data Structures and Algorithms (<a href="#leetcode"
+                            style="color: #facc15; text-decoration: none;">LeetCode Execution Env</a>).<br>
+                        - Deploying highly-available web applications mapped via cloud-native providers.<br>
+                        - Consistently engineering side-projects that push the boundaries of modern UI/UX workflows.
+                    </p>
+                    <p style="color: #6ee7b7; margin-top: 2rem;">$ status --current</p>
+                    <p style="color: var(--text-light);">System active. Ready for new opportunities and algorithmic
+                        challenges. <span class="cursor">_</span></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience Section -->
+        <section id="experience" class="fade-in">
+            <div class="section-header text-center" style="text-align: center; margin-bottom: 4rem;">
+                <h2 style="font-size: 2.5rem; margin-bottom: 1rem;"><i class="fas fa-microchip"
+                        style="color:var(--primary);"></i> Execution <span class="gradient-text">Logs</span></h2>
+                <p style="color: var(--text-muted); font-family: monospace;">> // Tracking professional internships and
+                    significant hackathons</p>
+            </div>
+            <div class="courses-timeline" id="experienceContainer">
+                <div class="loading"><i class="fas fa-circle-notch fa-spin"></i> Fetching experience data...</div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills" class="fade-in">
+            <div class="section-header text-center" style="text-align: center; margin-bottom: 4rem;">
+                <h2 style="font-size: 2.5rem; margin-bottom: 1rem;"><i class="fas fa-layer-group"
+                        style="color:var(--primary);"></i> Tech <span class="gradient-text">Arsenal</span></h2>
+                <p style="color: var(--text-muted); font-family: monospace;">> // Technologies assembled for deployment
+                </p>
+            </div>
+            <div class="skills-marquee-container">
+                <div class="skills-marquee" id="skillsContainer">
+                    <!-- Skills will be duplicated here via JS to create an infinite loop -->
+                    <div class="loading">Assembling tech stack...</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="fade-in">
+            <div class="section-header">
+                <h2>Featured <span class="gradient-text">Projects</span></h2>
+                <p>Stuff I've built with love</p>
+            </div>
+            <div class="projects-grid" id="projectsContainer">
+                <div class="loading">Loading projects...</div>
+            </div>
+        </section>
+
+        <!-- LeetCode Tracker Section -->
+        <section id="leetcode" class="fade-in">
+            <div class="section-header">
+                <h2>LeetCode <span class="gradient-text">Tracker</span></h2>
+                <p>My problem-solving journey</p>
+            </div>
+            <div class="data-table-container glass-card" style="max-width: 900px; margin: 0 auto; width: 100%;">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Problem</th>
+                            <th>Difficulty</th>
+                            <th>Status</th>
+                            <th>Link</th>
+                        </tr>
+                    </thead>
+                    <tbody id="leetcodeContainer">
+                        <tr>
+                            <td colspan="4" class="loading">Loading LeetCode stats...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Files Section -->
+        <section id="files" class="fade-in">
+            <div class="section-header text-center" style="text-align: center; margin-bottom: 4rem;">
+                <h2 style="font-size: 2.5rem; margin-bottom: 1rem;"><i class="fas fa-folder-open"
+                        style="color:var(--primary);"></i> Secure <span class="gradient-text">File Vault</span></h2>
+                <p style="color: var(--text-muted); font-family: monospace;">> // Encrypted resumes, notes, and
+                    technical documentation via Multer. Uploaded directly from the Dashboard.</p>
+            </div>
+            <div class="projects-grid" id="filesContainer">
+                <div class="loading"><i class="fas fa-circle-notch fa-spin"></i> Initializing file streams...</div>
+            </div>
+        </section>
+
+        <!-- Placement Tracker (Courses) Section -->
+        <section id="courses" class="fade-in">
+            <div class="section-header">
+                <h2>Placement <span class="gradient-text">Tracker</span></h2>
+                <p>My ongoing courses and prep status</p>
+            </div>
+            <div class="courses-timeline" id="coursesContainer">
+                <!-- Courses injected here via main.js -->
+                <div class="loading">Loading tracker data...</div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="fade-in">
+            <div class="section-header text-center" style="text-align: center; margin-bottom: 4rem;">
+                <h2 style="font-size: 2.5rem; margin-bottom: 1rem;"><i class="fas fa-satellite-dish"
+                        style="color:var(--primary);"></i> Establish <span class="gradient-text">Connection</span></h2>
+                <p style="color: var(--text-muted); font-family: monospace;">> // Open a secure channel for
+                    communication</p>
+            </div>
+            <!-- Flex container for Contact Form and Links -->
+            <div style="display: flex; flex-wrap: wrap; gap: 2rem; max-width: 1000px; margin: 0 auto;">
+
+                <!-- Contact Form -->
+                <div class="glass-card" style="flex: 1; min-width: 300px; padding: 2rem;">
+                    <h3 style="margin-bottom: 1.5rem;">Send a Message</h3>
+                    <form id="portfolioContactForm">
+                        <div class="form-group">
+                            <label>Name</label>
+                            <input type="text" id="contactName" required placeholder="Your Name">
+                        </div>
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" id="contactEmail" required placeholder="your.email@example.com">
+                        </div>
+                        <div class="form-group">
+                            <label>Message</label>
+                            <textarea id="contactMessage" required rows="4"
+                                placeholder="How can I help you?"></textarea>
+                        </div>
+                        <button type="submit" class="btn-primary" style="width: 100%;"><i
+                                class="fas fa-paper-plane"></i> Send Message</button>
+                        <div id="contactFeedback"
+                            style="display: none; margin-top: 1rem; color: #4ade80; font-weight: 600; text-align: center;">
+                            Message sent successfully!</div>
+                    </form>
+                </div>
+
+                <!-- Connect Links -->
+                <div class="glass-card"
+                    style="flex: 1; min-width: 300px; text-align: center; padding: 2rem; display: flex; flex-direction: column; justify-content: center;">
+                    <h3 style="margin-bottom: 2rem;">Sarthak Neema</h3>
+                    <div style="display: flex; flex-direction: column; gap: 1.25rem; align-items: center;">
+                        <a href="mailto:sarthak.neema@gmail.com" class="btn-primary"
+                            style="width: 100%; max-width: 250px;">
+                            <i class="fas fa-envelope"></i> sarthak.neema@gmail.com
+                        </a>
+                        <a href="https://www.linkedin.com/in/sarthak-neema-877408354/" target="_blank"
+                            class="btn-secondary" style="width: 100%; max-width: 250px;">
+                            <i class="fab fa-linkedin"></i> LinkedIn
+                        </a>
+                        <a href="https://github.com/Sarthak-261106" target="_blank" class="btn-secondary"
+                            style="width: 100%; max-width: 250px; color: #f8fafc; border-color: #f8fafc;">
+                            <i class="fab fa-github"></i> GitHub
+                        </a>
+                        <a href="https://leetcode.com/u/1nleZQ8ka2/" target="_blank" class="btn-secondary"
+                            style="width: 100%; max-width: 250px; color: #facc15; border-color: #facc15;">
+                            <i class="fas fa-code"></i> LeetCode
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="glass-footer">
+            <p>&copy; 2026 Sarthak's Portfolio & Tracker. Built with Express and Vanilla CSS/JS.</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script>
+        // Simple Intersection Observer for fade-in animations on scroll
+        const faders = document.querySelectorAll('.fade-in');
+        const appearOptions = {
+            threshold: 0.15,
+            rootMargin: "0px 0px -50px 0px"
+        };
+        const appearOnScroll = new IntersectionObserver(function (entries, appearOnScroll) {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) return;
+                entry.target.classList.add('visible');
+                appearOnScroll.unobserve(entry.target);
+            });
+        }, appearOptions);
+
+        faders.forEach(fader => {
+            appearOnScroll.observe(fader);
+        });
+    </script>
+    <!-- Animations & Custom Features -->
+
+    <button id="scrollTopBtn" class="scroll-top-btn"><i class="fas fa-arrow-up"></i></button>
+
+    <div class="sys-widget" id="sysWidget">
+        <span class="pulse-dot"></span>SYS.<span id="sysTime">00:00:00</span>
+    </div>
+</body>
+
+</html>

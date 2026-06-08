@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Sarthak's Tracker</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        if (sessionStorage.getItem('adminAuth') !== 'true') {
+            window.location.href = '/login.html';
+        }
+        function performLogout() {
+            sessionStorage.removeItem('adminAuth');
+            window.location.href = '/login.html';
+        }
+    </script>
+</head>
+
+<body>
+    <!-- Premium Mesh Gradient Background -->
+    <div class="mesh-bg"></div>
+
+    <!-- Cyberpunk Scanlines Overlay -->
+    <div class="scanlines"></div>
+
+    <nav class="glass-nav">
+        <a href="/" class="logo" style="font-size: 1.8rem; font-weight: 800; color: var(--primary); text-decoration: none;">&lt;<span style="color: var(--text-light);">Sarthak</span> /&gt;</a>
+        <ul class="nav-links">
+            <li><a href="/" class="btn-secondary"><i class="fas fa-home"></i> Portfolio</a></li>
+            <li><button onclick="performLogout()" class="btn-secondary" style="border-color: #ef4444; color: #ef4444;"><i class="fas fa-sign-out-alt"></i> Logout</button></li>
+        </ul>
+    </nav>
+
+    <div class="dashboard-header fade-in">
+        <h1>Placement & Progress <span class="gradient-text">Tracker</span></h1>
+        <p>Manage your courses, skills, and projects in one place.</p>
+    </div>
+
+    <div class="dashboard-container fade-in">
+        <aside class="dashboard-sidebar glass-card">
+            <h3><i class="fas fa-cogs"></i> Manage Data</h3>
+            <div class="tabs" style="flex-direction: column; margin-top: 1.5rem;">
+                <button class="tab-btn active" onclick="showSection('experience', this)"><i class="fas fa-briefcase"></i>
+                    Experience</button>
+                <button class="tab-btn" onclick="showSection('courses', this)"><i class="fas fa-book-open"></i> Courses &
+                    Prep</button>
+                <button class="tab-btn" onclick="showSection('projects', this)"><i class="fas fa-project-diagram"></i>
+                    Projects</button>
+                <button class="tab-btn" onclick="showSection('skills', this)"><i class="fas fa-brain"></i> Skills</button>
+                <button class="tab-btn" onclick="showSection('leetcode', this)"><i class="fas fa-code"></i> LeetCode</button>
+                <button class="tab-btn" onclick="showSection('files', this)"><i class="fas fa-file-upload"></i> Files</button>
+                <button class="tab-btn" onclick="showSection('contact', this)"><i class="fas fa-envelope"></i>
+                    Messages</button>
+            </div>
+        </aside>
+
+        <main class="dashboard-main">
+            <!-- Experience Section -->
+            <section id="experienceSection" class="data-section active glass-card" style="min-height: auto; padding: 2rem;">
+                <h2>Add Experience</h2>
+                <form id="experienceForm">
+                    <div class="form-group">
+                        <label>Job / Role Title</label>
+                        <input type="text" id="expTitle" required placeholder="e.g. Software Engineer Intern">
+                    </div>
+                    <div class="form-group">
+                        <label>Company / Organization</label>
+                        <input type="text" id="expCompany" required placeholder="e.g. Google">
+                    </div>
+                    <div class="form-group">
+                        <label>Duration</label>
+                        <input type="text" id="expDuration" required placeholder="e.g. June 2024 - Aug 2024">
+                    </div>
+                    <div class="form-group">
+                        <label>Description</label>
+                        <textarea id="expDesc" placeholder="Describe your responsibilities and achievements" rows="3" style="width: 100%; padding: 1rem; background: rgba(0,0,0,0.2); border: 1px solid var(--glass-border); color: var(--text-light); border-radius: 8px; font-family: 'Outfit';"></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary"><i class="fas fa-plus"></i> Add Experience</button>
+                </form>
+
+                <h3 style="margin-top: 3rem; margin-bottom: 1rem;">Tracked Experience</h3>
+                <div class="data-table-container">
+                    <table class="data-table" id="experienceTable">
+                        <thead>
+                            <tr>
+                                <th>Role</th>
+                                <th>Company</th>
+                                <th>Duration</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody><!-- Filled via JS --></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Courses Section -->
+            <section id="coursesSection" class="data-section glass-card"
+                style="min-height: auto; padding: 2rem;">
+                <h2>Add Course / Prep</h2>
+                <form id="courseForm">
+                    <div class="form-group">
+                        <label>Course / Topic Title</label>
+                        <input type="text" id="courseTitle" required placeholder="e.g. Data Structures & Algorithms">
+                    </div>
+                    <div class="form-group">
+                        <label>Platform / Source</label>
+                        <input type="text" id="coursePlatform" required placeholder="e.g. LeetCode, Udemy">
+                    </div>
+                    <div class="form-group">
+                        <label>Status</label>
+                        <select id="courseStatus" required>
+                            <option value="Planned">Planned</option>
+                            <option value="In Progress">In Progress</option>
+                            <option value="Completed">Completed</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn-primary"><i class="fas fa-plus"></i> Add Course</button>
+                </form>
+
+                <h3 style="margin-top: 3rem; margin-bottom: 1rem;">Tracked Courses</h3>
+                <div class="data-table-container">
+                    <table class="data-table" id="coursesTable">
+                        <thead>
+                            <tr>
+                                <th>Title</th>
+                                <th>Platform</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody><!-- Filled via JS --></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Projects Section -->
+            <section id="projectsSection" class="data-section glass-card" style="min-height: auto; padding: 2rem;">
+                <h2>Add Project</h2>
+                <form id="projectForm">
+                    <div class="form-group">
+                        <label>Project Title</label>
+                        <input type="text" id="projectTitle" required placeholder="e.g. E-Commerce Backend">
+                    </div>
+                    <div class="form-group">
+                        <label>Description</label>
+                        <textarea id="projectDesc" required rows="3"
+                            placeholder="Briefly describe what it does..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Tech Stack (comma separated)</label>
+                        <input type="text" id="projectTech" required placeholder="e.g. Node.js, Express, MongoDB">
+                    </div>
+                    <div class="form-group">
+                        <label>Project Link (optional)</label>
+                        <input type="url" id="projectLink" placeholder="https://github.com/...">
+                    </div>
+                    <button type="submit" class="btn-primary"><i class="fas fa-plus"></i> Add Project</button>
+                </form>
+
+                <h3 style="margin-top: 3rem; margin-bottom: 1rem;">Existing Projects</h3>
+                <div class="data-table-container">
+                    <table class="data-table" id="projectsTable">
+                        <thead>
+                            <tr>
+                                <th>Title</th>
+                                <th>Tech Stack</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody><!-- Filled via JS --></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Skills Section -->
+            <section id="skillsSection" class="data-section glass-card" style="min-height: auto; padding: 2rem;">
+                <h2>Add Skill</h2>
+                <form id="skillForm">
+                    <div class="form-group">
+                        <label>Skill Name</label>
+                        <input type="text" id="skillName" required placeholder="e.g. React.js">
+                    </div>
+                    <div class="form-group">
+                        <label>Category</label>
+                        <select id="skillCategory" required>
+                            <option value="Frontend">Frontend</option>
+                            <option value="Backend">Backend</option>
+                            <option value="Database">Database</option>
+                            <option value="Tools">Tools</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Proficiency (%)</label>
+                        <input type="number" id="skillProficiency" required min="1" max="100" placeholder="85">
+                    </div>
+                    <button type="submit" class="btn-primary"><i class="fas fa-plus"></i> Add Skill</button>
+                </form>
+
+                <h3 style="margin-top: 3rem; margin-bottom: 1rem;">Tracked Skills</h3>
+                <div class="data-table-container">
+                    <table class="data-table" id="skillsTable">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Category</th>
+                                <th>Proficiency</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody><!-- Filled via JS --></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- LeetCode Section -->
+            <section id="leetcodeSection" class="data-section glass-card" style="min-height: auto; padding: 2rem;">
+                <h2>Add LeetCode Problem</h2>
+                <form id="leetcodeForm">
+                    <div class="form-group">
+                        <label>Problem Title</label>
+                        <input type="text" id="lcTitle" required placeholder="e.g. Two Sum">
+                    </div>
+                    <div class="form-group">
+                        <label>Difficulty</label>
+                        <select id="lcDifficulty" required>
+                            <option value="Easy">Easy</option>
+                            <option value="Medium">Medium</option>
+                            <option value="Hard">Hard</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Status</label>
+                        <select id="lcStatus" required>
+                            <option value="Solved">Solved</option>
+                            <option value="Attempted">Attempted</option>
+                            <option value="To Do">To Do</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Problem Link</label>
+                        <input type="url" id="lcLink" required placeholder="https://leetcode.com/problems/...">
+                    </div>
+                    <button type="submit" class="btn-primary"><i class="fas fa-plus"></i> Add Problem</button>
+                </form>
+
+                <h3 style="margin-top: 3rem; margin-bottom: 1rem;">Tracked Problems</h3>
+                <div class="data-table-container">
+                    <table class="data-table" id="leetcodeTable">
+                        <thead>
+                            <tr>
+                                <th>Problem</th>
+                                <th>Difficulty</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody><!-- Filled via JS --></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Files Upload Section -->
+            <section id="filesSection" class="data-section glass-card" style="min-height: auto; padding: 2rem;">
+                <h2>Upload File / Resume</h2>
+                <form id="fileForm" enctype="multipart/form-data">
+                    <div class="form-group">
+                        <label>File Title</label>
+                        <input type="text" id="fileTitle" required placeholder="e.g. Resume 2026">
+                    </div>
+                    <div class="form-group">
+                        <label>Description</label>
+                        <input type="text" id="fileDesc" placeholder="Brief description (optional)">
+                    </div>
+                    <div class="form-group">
+                        <label>Select File</label>
+                        <input type="file" id="fileUpload" required
+                            style="padding: 0.5rem; background: rgba(255,255,255,0.05);">
+                    </div>
+                    <button type="submit" class="btn-primary"><i class="fas fa-upload"></i> Upload File</button>
+                </form>
+
+                <h3 style="margin-top: 3rem; margin-bottom: 1rem;">Uploaded Files</h3>
+                <div class="data-table-container">
+                    <table class="data-table" id="filesTable">
+                        <thead>
+                            <tr>
+                                <th>Title</th>
+                                <th>Description</th>
+                                <th>File Name</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody><!-- Filled via JS --></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Contact Messages Section -->
+            <section id="contactSection" class="data-section glass-card" style="min-height: auto; padding: 2rem;">
+                <h2>Inbox Messages</h2>
+                <div class="data-table-container">
+                    <table class="data-table" id="contactTable">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Message</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody><!-- Filled via JS --></tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <footer>
+        <div class="glass-footer">
+            <p>&copy; 2026 Sarthak's Tracker Dashboard. Built with Express and Vanilla JS.</p>
+        </div>
+    </footer>
+
+    <script src="js/dashboard.js"></script>
+    <script>
+        document.querySelector('.dashboard-container').classList.add('visible');
+        document.querySelector('.dashboard-header').classList.add('visible');
+    </script>
+</body>
+
+</html>

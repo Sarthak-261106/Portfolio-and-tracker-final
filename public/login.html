@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login | Sarthak.dev</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .login-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 2rem;
+            position: relative;
+            z-index: 2;
+        }
+        .login-card {
+            width: 100%;
+            max-width: 400px;
+            padding: 3rem;
+            text-align: center;
+        }
+        .login-card input {
+            width: 100%;
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            background: rgba(0,0,0,0.2);
+            border: 1px solid var(--glass-border);
+            color: var(--text-light);
+            border-radius: 8px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+        body.light-mode .login-card input {
+            background: rgba(255,255,255,0.7);
+        }
+        .login-card input:focus {
+            border-color: var(--primary);
+        }
+    </style>
+</head>
+<body>
+    <!-- Premium Mesh Gradient Background -->
+    <div class="mesh-bg"></div>
+
+    <div class="login-container">
+        <div class="login-card glass-card">
+            <h2 style="margin-bottom: 2rem;"><i class="fas fa-lock" style="color: var(--primary);"></i> Admin Access</h2>
+            <form id="loginForm">
+                <input type="text" id="username" placeholder="Username" required>
+                <input type="password" id="password" placeholder="Password" required>
+                <div id="errorMsg" style="color: #ef4444; margin-bottom: 1.5rem; display: none; font-weight: 600;">Invalid credentials</div>
+                <button type="submit" class="btn-primary" style="width: 100%;">Login to Dashboard</button>
+            </form>
+            <div style="margin-top: 2rem;">
+                <a href="/" class="project-link" style="margin-top: 0; justify-content: center;"><i class="fas fa-arrow-left"></i> Back to Portfolio</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Check if theme was saved
+        if (localStorage.getItem('theme') === 'light') {
+            document.body.classList.add('light-mode');
+        }
+
+        // Redirect if already logged in
+        if (sessionStorage.getItem('adminAuth') === 'true') {
+            window.location.href = '/dashboard.html';
+        }
+
+        document.getElementById('loginForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const u = document.getElementById('username').value.trim();
+            const p = document.getElementById('password').value.trim();
+
+            if (u === 'sarthak123' && p === 'sarthak123') {
+                sessionStorage.setItem('adminAuth', 'true');
+                window.location.href = '/dashboard.html';
+            } else {
+                document.getElementById('errorMsg').style.display = 'block';
+            }
+        });
+    </script>
+</body>
+</html>
